@@ -23,7 +23,8 @@ def main():
     args = parser.parse_args()
     if not args.godot.is_file() or not args.template.is_file():
         parser.error("provide the Godot editor and matching Windows x64 release template")
-    with tempfile.TemporaryDirectory(dir=HERE, prefix=".export-") as tmp:
+    # Godot generates long editor cache names. Keep them outside deep checkout paths.
+    with tempfile.TemporaryDirectory(prefix="tidewatch-export-") as tmp:
         project = Path(tmp) / "game"
         project.mkdir()
         for ext in ("*.gd", "*.tscn", "project.godot"):
@@ -50,10 +51,11 @@ def main():
                 creationflags=subprocess.CREATE_NO_WINDOW,
             )
             if result.returncode or b"ERROR:" in result.stderr:
-                for line in result.stderr.decode(errors="replace").splitlines():
-                    if "ERROR:" in line:
-                        print(line.replace(tmp, "<temp>").replace(Path(tmp).as_posix(), "<temp>"))
-                raise SystemExit(f"Godot {options[0]} failed ({result.returncode})")
+                # Editor diagnostics may contain absolute paths from this machine.
+                raise SystemExit(
+                    f"Godot {options[0]} failed (exit {result.returncode}). "
+                    "Check the editor version and the Windows x64 release template."
+                )
 
         editor("--import")
         settings = project / "project.godot"
@@ -71,4 +73,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except subprocess.TimeoutExpired:
+        raise SystemExit("Godot export timed out after 120 seconds.") from None
+    except OSError as exc:
+        raise SystemExit(
+            f"Export filesystem error ({exc.errno}). Check path length and write access."
+        ) from None
