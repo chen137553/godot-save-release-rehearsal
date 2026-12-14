@@ -1,0 +1,89 @@
+{
+  "tool_version": "0.1.0",
+  "run_id": "efe650248813474a8e256adc8dfcf432",
+  "started_utc": "2026-12-14T08:45:18+00:00",
+  "windows": "10.0.26300",
+  "python": "3.12.10",
+  "timeout_seconds": 15,
+  "packages": {
+    "v1": {
+      "exe_sha256": "4fc18f22a53cacc80848f28aef51ab07885ce199fabb2e75cd0c5a9991cec530",
+      "godot": "4.8-stable (official)",
+      "version": "1.0.0"
+    },
+    "v2": {
+      "exe_sha256": "b7a493f43d8d743fc69cfa23dc06e8952f4d86e3f4cf50186290081bcc915488",
+      "godot": "4.8-stable (official)",
+      "version": "2.0.0"
+    }
+  },
+  "processes": [
+    {
+      "stage": "v1.probe",
+      "exit_code": 0,
+      "pid": 5580,
+      "user_inside_root": true,
+      "files_after_probe": 0
+    },
+    {
+      "stage": "v2.probe",
+      "exit_code": 0,
+      "pid": 12440,
+      "user_inside_root": true,
+      "files_after_probe": 0
+    },
+    {
+      "stage": "v1.seed",
+      "exit_code": 0,
+      "pid": 19536
+    },
+    {
+      "stage": "v2.upgrade",
+      "exit_code": 0,
+      "pid": 7380
+    }
+  ],
+  "checks": [
+    {
+      "stage": "v1.save",
+      "expected": {
+        "status": "saved",
+        "has_compass": true,
+        "beacon_lit": false
+      },
+      "actual": {
+        "status": "saved",
+        "has_compass": true,
+        "beacon_lit": false
+      }
+    },
+    {
+      "stage": "v2.load",
+      "expected": {
+        "status": "loaded",
+        "has_compass": true,
+        "beacon_lit": false
+      },
+      "actual": {
+        "status": "missing",
+        "has_compass": false,
+        "beacon_lit": false
+      }
+    }
+  ],
+  "failure_stage": "v2.load",
+  "same_user_dir": false,
+  "v1_user_files_after_save": 1,
+  "status": "progress_mismatch",
+  "expected": {
+    "status": "loaded",
+    "has_compass": true,
+    "beacon_lit": false
+  },
+  "actual": {
+    "status": "missing",
+    "has_compass": false,
+    "beacon_lit": false
+  },
+  "exit_code": 1
+}

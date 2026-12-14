@@ -1,0 +1,14 @@
+/.tools/
+/build/
+/.trial-*/
+/.export-*/
+/report*.json
+**/.godot/
+*.uid
+*.exe
+*.pck
+*.dll
+*.tpz
+*.zip
+*.log
+__pycache__/
